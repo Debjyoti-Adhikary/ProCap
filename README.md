@@ -9,13 +9,18 @@ is rectified with YOLOv8-detected objects, objects are ranked by a **prominence 
 injects missing high-prominence objects into the caption over multiple rounds — without retraining
 the underlying model.
 
-![ProCap architecture](./figures/architecture.png)
+![ProCap architecture](./Code_base/figures/architecture.png)
+
+## Repository layout
+
+- [`Code_base/`](./Code_base) — all pipeline source code (see below).
+- [`Additional_Results/`](./Additional_Results) — supplementary results/figures.
 
 ## Setup
 
 ```bash
 git clone https://github.com/Debjyoti-Adhikary/ProCap.git
-cd ProCap
+cd ProCap/Code_base
 pip install -r requirements.txt
 ```
 
@@ -25,9 +30,9 @@ pip install -r requirements.txt
 
 | File | Target path | Source |
 |---|---|---|
-| mPLUG checkpoint | `models/mplug_base.pth` | Trained per [mPLUG-2](https://github.com/X-PLUG/mPLUG-2)'s protocol; reused unchanged from our prior [ReCap](https://doi.org/10.1007/978-981-96-0966-6_23) work |
-| CLIP ViT-B/16 backbone | `models/ViT-B-16.tar`, `models/clip/ViT-B-16.tar` | See [mPLUG-2](https://github.com/X-PLUG/mPLUG-2) for the converted checkpoint |
-| Word2vec vectors | `models/GoogleNews-vectors-negative300.bin` | [Google word2vec](https://code.google.com/archive/p/word2vec/) — a real runtime dependency of `models/reframe_predictor_appearance.py` |
+| mPLUG checkpoint | `Code_base/models/mplug_base.pth` | Trained per [mPLUG-2](https://github.com/X-PLUG/mPLUG-2)'s protocol; reused unchanged from our prior [ReCap](https://doi.org/10.1007/978-981-96-0966-6_23) work |
+| CLIP ViT-B/16 backbone | `Code_base/models/ViT-B-16.tar`, `Code_base/models/clip/ViT-B-16.tar` | See [mPLUG-2](https://github.com/X-PLUG/mPLUG-2) for the converted checkpoint |
+| Word2vec vectors | `Code_base/models/GoogleNews-vectors-negative300.bin` | [Google word2vec](https://code.google.com/archive/p/word2vec/) — a real runtime dependency of `models/reframe_predictor_appearance.py` |
 | YOLOv8 weights | `yolov8s.pt` / `yolov8n.pt` | Auto-downloaded by `ultralytics` |
 
 **API keys** (LLM caption fusion / refinement stages only — read from env, nothing hardcoded):
