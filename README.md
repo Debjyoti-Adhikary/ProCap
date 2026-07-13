@@ -1,7 +1,7 @@
 # ProCap: Prominence-guided Object Rectification for Faithful Video Captioning
 
 Official code release for **"ProCap: Prominence-guided Object Rectification for Faithful Video
-Captioning"** (Debjyoti Das Adhikary, Aritra Hazra, Partha Pratim Chakrabarti — IIT Kharagpur).
+Captioning"** (Debjyoti Das Adhikary, Aritra Hazra, Partha Pratim Chakrabarti, IIT Kharagpur).
 
 ProCap is a post-hoc, training-free video captioning pipeline: a frozen mPLUG captioning backbone
 is rectified with YOLOv8-detected objects, objects are ranked by a **prominence score**
