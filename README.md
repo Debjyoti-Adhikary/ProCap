@@ -35,13 +35,6 @@ pip install -r requirements.txt
 | Word2vec vectors | `Code_base/models/GoogleNews-vectors-negative300.bin` | [Google word2vec](https://code.google.com/archive/p/word2vec/) — a real runtime dependency of `models/reframe_predictor_appearance.py` |
 | YOLOv8 weights | `yolov8s.pt` / `yolov8n.pt` | Auto-downloaded by `ultralytics` |
 
-**API keys** (LLM caption fusion / refinement stages only — read from env, nothing hardcoded):
-
-```bash
-export OPENAI_API_KEY="..."
-export TOGETHER_API_KEY="..."   # optional
-```
-
 **Datasets:** evaluated on [MSR-VTT](https://www.microsoft.com/en-us/research/publication/msr-vtt-a-large-video-description-dataset-for-bridging-video-and-language/)
 and [MSVD](https://www.cs.utexas.edu/users/ml/clamp/videoDescription/); download separately.
 
@@ -65,39 +58,11 @@ Batch/CSV-processing scripts (`ai_conversion.py`, `object_adder.py`, `prominence
 `filter_csv_data.py`) read/write hardcoded I/O filenames at the bottom of the file rather than
 exposing a CLI — edit those paths before running.
 
-## Known gaps
-
-- **Legacy mPLUG-2 training scripts are excluded** (unmodified upstream scaffolding for full model
-  retraining, not exercised by this paper since the backbone is used frozen). See
-  [X-PLUG/mPLUG-2](https://github.com/X-PLUG/mPLUG-2) if you need to retrain it.
-- **`configs/*.yaml` + BERT config JSON are not included.** `model_inference.py`,
-  `model_inference_prominence.py`, and `mPLUG_inference.py` need a YAML config exposing at least
-  `image_res`, `clip_name`, `text_encoder`, `text_decoder`, `bert_config`, `vision_width`,
-  `use_checkpoint`, `min_length`, `max_length`, `add_object`, `beam_size` — source from
-  [X-PLUG/mPLUG-2](https://github.com/X-PLUG/mPLUG-2).
-- `model_inference.py` / `model_inference_prominence.py` are illustrative single-video demos, not
-  polished CLI tools (e.g. they exit before the final LLM fusion call by default).
-
-## Citation
-
-```bibtex
-@article{dasadhikary2026procap,
-  title   = {ProCap: Prominence-guided Object Rectification for Faithful Video Captioning},
-  author  = {Das Adhikary, Debjyoti and Hazra, Aritra and Chakrabarti, Partha Pratim},
-  journal = {Manuscript},
-  year    = {2026}
-}
-```
 
 Builds on the authors' prior work: [ReCap](https://doi.org/10.1007/978-981-96-0966-6_23) (ACPR 2025)
 and [ReFrame](https://dl.acm.org/doi/10.1145/3627217.3627226) (ACM CODS-COMAD 2024).
 
 ## Acknowledgements
 
-Built on [mPLUG-2](https://github.com/X-PLUG/mPLUG-2) for the captioning backbone,
-[Ultralytics YOLOv8](https://github.com/ultralytics/ultralytics) for detection, and
-[pycocoevalcap](https://github.com/salaniz/pycocoevalcap) for metrics.
+Built on [mPLUG-2](https://github.com/X-PLUG/mPLUG-2) for the captioning backbone
 
-## License
-
-[MIT](./LICENSE)
