@@ -1,0 +1,56 @@
+# Large data / intermediate outputs (not published; see README for pipeline layout)
+output_split_csvs/
+output/
+
+# Pretrained / large binary weights (download separately, see README)
+*.pth
+*.bin
+*.tar
+models/GoogleNews-vectors-negative300.bin
+models/mplug_base.pth
+models/ViT-B-16.tar
+models/clip/ViT-B-16.tar
+
+# Legacy/unused mPLUG-2 upstream scaffolding not part of the published pipeline
+dataset/
+utils.py
+caption_mplug.py
+caption_mplug_scst.py
+grounding_mplug.py
+retrieval_img_mplug.py
+retrieval_vid_mplug.py
+videocap_mplug.py
+videoqa_mplug.py
+vqa_mplug.py
+models/predictor.py
+models/reframe_predictor.py
+models/model_caption_mplug_vatex.py
+models/model_grounding_mplug.py
+models/model_retrieval_mplug.py
+models/model_vqa_mplug.py
+
+# One-off / exploratory / superseded scripts not needed to run the pipeline
+read_filtered_data.py
+get_random_frames.py
+noun_detector.py
+user_list.py
+scene_detector.py
+single_Video_detect_scene.py
+single_video_ai.py
+object_prominence.py
+object_builder.py
+metric_calculation.py
+metric_calculation2.py
+mPLUG_MSCOCO.py
+deepseek_ai_conglomerate.py
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

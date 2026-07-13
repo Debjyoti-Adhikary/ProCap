@@ -1,0 +1,34 @@
+# Core deep learning
+torch>=1.12
+torchvision>=0.13
+transformers>=4.20
+timm>=0.4.12
+
+# Vision / detection
+ultralytics>=8.0
+opencv-python
+
+# Video I/O
+moviepy
+
+# NLP / embeddings
+nltk
+gensim
+sentence-transformers
+
+# Evaluation metrics
+# pycocoevalcap needs a local Java 1.8+ runtime for the METEOR scorer.
+git+https://github.com/salaniz/pycocoevalcap.git
+rouge-score
+
+# LLM API clients (rectification / caption consolidation stages)
+openai
+together
+
+# Data / plotting / misc
+pandas
+numpy
+matplotlib
+tqdm
+PyYAML
+Pillow
