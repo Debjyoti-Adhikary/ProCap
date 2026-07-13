@@ -2,6 +2,12 @@
 output_split_csvs/
 output/
 
+# Paper PDF and misc figure source files not needed to run the code
+*.pdf
+figures/*.svg
+figures/Gemini_Generated_Image_diil1mdiil1mdiil.png
+!figures/architecture.png
+
 # Pretrained / large binary weights (download separately, see README)
 *.pth
 *.bin
