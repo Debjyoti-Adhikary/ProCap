@@ -9,18 +9,18 @@ is rectified with YOLOv8-detected objects, objects are ranked by a **prominence 
 injects missing high-prominence objects into the caption over multiple rounds — without retraining
 the underlying model.
 
-![ProCap architecture](./Code_base/figures/architecture.png)
+![ProCap architecture](./source_code/figures/architecture.png)
 
 ## Repository layout
 
-- [`Code_base/`](./Code_base) — all pipeline source code (see below).
-- [`Additional_Results/`](./Additional_Results) — supplementary results/figures.
+- [`source_code/`](./source_code) — all pipeline source code (see below).
+- [`appendix/`](./appendix) — supplementary results/figures.
 
 ## Setup
 
 ```bash
 git clone https://github.com/Debjyoti-Adhikary/ProCap.git
-cd ProCap/Code_base
+cd ProCap/source_code
 pip install -r requirements.txt
 ```
 
@@ -30,9 +30,9 @@ pip install -r requirements.txt
 
 | File | Target path | Source |
 |---|---|---|
-| mPLUG checkpoint | `Code_base/models/mplug_base.pth` | Trained per [mPLUG-2](https://github.com/X-PLUG/mPLUG-2)'s protocol; reused unchanged from our prior [ReCap](https://doi.org/10.1007/978-981-96-0966-6_23) work |
-| CLIP ViT-B/16 backbone | `Code_base/models/ViT-B-16.tar`, `Code_base/models/clip/ViT-B-16.tar` | See [mPLUG-2](https://github.com/X-PLUG/mPLUG-2) for the converted checkpoint |
-| Word2vec vectors | `Code_base/models/GoogleNews-vectors-negative300.bin` | [Google word2vec](https://code.google.com/archive/p/word2vec/) — a real runtime dependency of `models/reframe_predictor_appearance.py` |
+| mPLUG checkpoint | `source_code/models/mplug_base.pth` | Trained per [mPLUG-2](https://github.com/X-PLUG/mPLUG-2)'s protocol; reused unchanged from our prior [ReCap](https://doi.org/10.1007/978-981-96-0966-6_23) work |
+| CLIP ViT-B/16 backbone | `source_code/models/ViT-B-16.tar`, `source_code/models/clip/ViT-B-16.tar` | See [mPLUG-2](https://github.com/X-PLUG/mPLUG-2) for the converted checkpoint |
+| Word2vec vectors | `source_code/models/GoogleNews-vectors-negative300.bin` | [Google word2vec](https://code.google.com/archive/p/word2vec/) — a real runtime dependency of `models/reframe_predictor_appearance.py` |
 | YOLOv8 weights | `yolov8s.pt` / `yolov8n.pt` | Auto-downloaded by `ultralytics` |
 
 **Datasets:** evaluated on [MSR-VTT](https://www.microsoft.com/en-us/research/publication/msr-vtt-a-large-video-description-dataset-for-bridging-video-and-language/)
